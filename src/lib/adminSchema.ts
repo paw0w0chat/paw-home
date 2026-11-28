@@ -66,7 +66,7 @@ export const SECTIONS: Section[] = [
       { key: "worldId", label: "세계관", type: "select", options: "groups:world", required: true },
       { key: "workId", label: "작품", type: "select", options: "groups:work", required: true },
       { key: "cardMeta", label: "카드 한 줄 정보", type: "meta", hint: "`항목: 값` 또는 문장만 써도 돼요", placeholder: "IMPRINT: 올림포스 · 헤베" },
-      { key: "stats", label: "스펙표", type: "stats", hint: "한 줄에 하나씩 `항목: 값`", placeholder: "GENDER / AGE: 여성 · 29세\nHEIGHT: 158cm" },
+      { key: "stats", label: "스펙표", type: "stats", hint: "한 줄에 하나씩 `항목: 값` — 줄을 바꾸면 칸이 따로 나뉘어요", placeholder: "Gender: 여성\nAge: 30세\nHeight: 158cm" },
       { key: "ability", label: "능력", type: "textarea" },
       { key: "personality", label: "성격", type: "textarea" },
       { key: "background", label: "배경", type: "textarea" },
