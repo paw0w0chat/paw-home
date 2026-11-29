@@ -98,6 +98,7 @@ export async function getRecentWorks(limit: number): Promise<Work[]> {
 }
 
 export const getPrompts = () => list<Prompt>("prompts");
+export const getPrompt = (id: string) => one<Prompt>("prompts", id);
 
 /** 최신 툴부터 */
 export async function getTools(): Promise<Tool[]> {
