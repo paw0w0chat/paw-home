@@ -90,7 +90,8 @@ export type Work = Visibility & {
   thumbnail?: string;
 };
 
-export type PromptCategory = "CHARACTER" | "IMAGE" | "SYSTEM";
+/** 분류는 관리자에서 자유롭게 늘릴 수 있다 (기본: OOC, IMAGE) */
+export type PromptCategory = string;
 
 /** 프롬프트 (prompts 컬렉션) */
 export type Prompt = Visibility & {

@@ -8,6 +8,7 @@ export type FieldType =
   | "textarea"
   | "number"
   | "select"
+  | "combo" // 목록에서 고르거나 새 값을 직접 입력
   | "image"
   | "stats" // "LABEL: 값" 한 줄에 하나 → StatRow[]
   | "meta" // "LABEL: 값" 한 줄 → StatRow
@@ -107,14 +108,13 @@ export const SECTIONS: Section[] = [
     fields: [
       { key: "title", label: "제목", type: "text", required: true },
       {
-        key: "category", label: "카테고리", type: "select", required: true,
+        key: "category", label: "분류", type: "combo", required: true, placeholder: "OOC",
         options: [
-          { value: "CHARACTER", label: "CHARACTER" },
+          { value: "OOC", label: "OOC" },
           { value: "IMAGE", label: "IMAGE" },
-          { value: "SYSTEM", label: "SYSTEM" },
         ],
+        hint: "목록에서 고르거나, 새 분류 이름을 적으면 그대로 새 분류가 생겨요",
       },
-      { key: "personaId", label: "연결 페르소나 (선택)", type: "select", options: "personas" },
       { key: "body", label: "본문", type: "textarea", required: true },
     ],
   },

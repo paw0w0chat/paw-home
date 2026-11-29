@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPersonas, getPrompt, getPrompts } from "@/lib/content";
+import { getPrompt, getPrompts } from "@/lib/content";
 import { CopyButton } from "@/components/CopyButton";
 import { BackToList } from "@/components/PromptBrowser";
 
@@ -21,11 +20,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PromptDetailPage({ params }: Props) {
   const { id } = await params;
-  const [prompt, all, personas] = await Promise.all([getPrompt(id), getPrompts(), getPersonas()]);
+  const [prompt, all] = await Promise.all([getPrompt(id), getPrompts()]);
   if (!prompt) notFound();
 
   const no = all.findIndex((p) => p.id === prompt.id) + 1;
-  const persona = personas.find((p) => p.id === prompt.personaId);
 
   return (
     <div className="container">
@@ -37,13 +35,8 @@ export default async function PromptDetailPage({ params }: Props) {
       </nav>
 
       <header className="post-head">
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+        <div>
           <span className="tag tag-solid">{prompt.category}</span>
-          {persona ? (
-            <Link href={`/personas/${persona.id}`} className="pill" style={{ textDecoration: "none" }}>
-              {persona.nameKo} →
-            </Link>
-          ) : null}
         </div>
         <h1>{prompt.title}</h1>
       </header>

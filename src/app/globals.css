@@ -466,3 +466,7 @@ textarea.admin-input { resize: vertical; }
 .post-head h1 { margin: 0; font-size: clamp(28px, 4vw, 48px); line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
 .prompt-sheet pre { font-size: 14px; min-height: 240px; }
 .post-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 24px 0 64px; }
+.prompt-cat { flex: 0 1 240px; min-width: 180px; display: flex; align-items: stretch; border: var(--line); background: var(--offwhite); min-height: 52px; }
+.prompt-cat > span { display: flex; align-items: center; padding: 0 14px; border-right: var(--line); font-size: 12px; font-weight: 700; }
+.prompt-cat select { flex: 1; min-width: 0; border: 0; background: transparent; padding: 0 12px; font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.prompt-cat:focus-within { box-shadow: 4px 4px 0 var(--signal); }

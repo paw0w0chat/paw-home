@@ -198,6 +198,13 @@ function CollectionEditor({ section, store, reload, publish, notify, token }: {
     }
   }, [store]);
 
+  // 기본 선택지 + 이미 쓰고 있는 값 (새로 만든 분류도 다음부터 목록에 뜬다)
+  const comboOptions = (f: Field) => {
+    const base = Array.isArray(f.options) ? f.options.map((o) => o.value) : [];
+    const used = rows.map((r) => String(r[f.key] ?? "").trim()).filter(Boolean);
+    return [...new Set([...base, ...used])];
+  };
+
   const label = (row: Row, keys: string[]) => keys.map((k) => row[k]).filter(Boolean).join(" · ");
 
   const set = (key: string, value: string) => setDraft((d) => ({ ...d, values: { ...d.values, [key]: value } }));
@@ -319,6 +326,21 @@ function CollectionEditor({ section, store, reload, publish, notify, token }: {
                     {!f.required || !Array.isArray(f.options) ? <option value="">— 선택 —</option> : null}
                     {optionsFor(f).map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
                   </select>
+                ) : f.type === "combo" ? (
+                  <>
+                    <input
+                      id={`f-${f.key}`}
+                      className="admin-input"
+                      list={`dl-${f.key}`}
+                      value={draft.values[f.key] ?? ""}
+                      onChange={(e) => set(f.key, e.target.value)}
+                      placeholder={f.placeholder}
+                      autoComplete="off"
+                    />
+                    <datalist id={`dl-${f.key}`}>
+                      {comboOptions(f).map((v) => <option key={v} value={v} />)}
+                    </datalist>
+                  </>
                 ) : f.type === "gallery" ? (
                   <GalleryField id={`f-${f.key}`} value={draft.values[f.key] ?? ""} onChange={(v) => set(f.key, v)} folder={section.id} token={token} />
                 ) : f.type === "songs" ? (

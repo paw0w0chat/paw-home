@@ -9,36 +9,35 @@ export type PromptRow = {
   no: number;
   title: string;
   category: PromptCategory;
-  persona?: string;
   body: string;
 };
 
-const CATS: (PromptCategory | "ALL")[] = ["ALL", "CHARACTER", "IMAGE", "SYSTEM"];
-const CAT_LABEL: Record<string, string> = { ALL: "전체", CHARACTER: "CHARACTER", IMAGE: "IMAGE", SYSTEM: "SYSTEM" };
+const ALL = "ALL";
 /** 상세 페이지의 "목록으로"가 검색 상태를 되살릴 수 있게 마지막 목록 주소를 남겨둔다 */
 export const LIST_KEY = "paw:prompts-list";
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
 
-export function PromptBrowser({ rows }: { rows: PromptRow[] }) {
+export function PromptBrowser({ rows, categories }: { rows: PromptRow[]; categories: string[] }) {
   const [q, setQ] = useState("");
-  const [cat, setCat] = useState<PromptCategory | "ALL">("ALL");
+  const [cat, setCat] = useState<string>(ALL);
   const [ready, setReady] = useState(false);
 
   // 주소의 ?q= &c= 로 시작 상태를 정한다 (뒤로 가기·공유 링크 대비)
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
     setQ(sp.get("q") ?? "");
-    const c = sp.get("c")?.toUpperCase();
-    if (c && (CATS as string[]).includes(c)) setCat(c as PromptCategory);
+    const c = sp.get("c");
+    if (c && categories.includes(c)) setCat(c);
     setReady(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     if (!ready) return;
     const sp = new URLSearchParams();
     if (q.trim()) sp.set("q", q.trim());
-    if (cat !== "ALL") sp.set("c", cat);
+    if (cat !== ALL) sp.set("c", cat);
     const url = `/prompts${sp.toString() ? `?${sp}` : ""}`;
     window.history.replaceState(window.history.state, "", url);
     try {
@@ -46,10 +45,10 @@ export function PromptBrowser({ rows }: { rows: PromptRow[] }) {
     } catch {}
   }, [q, cat, ready]);
 
-  const hay = useMemo(() => rows.map((r) => norm(`${r.title} ${r.category} ${r.persona ?? ""} ${r.body}`)), [rows]);
+  const hay = useMemo(() => rows.map((r) => norm(`${r.title} ${r.category} ${r.body}`)), [rows]);
   const terms = norm(q).split(" ").filter(Boolean);
-  const shown = rows.filter((r, i) => (cat === "ALL" || r.category === cat) && terms.every((t) => hay[i].includes(t)));
-  const countOf = (c: string) => (c === "ALL" ? rows.length : rows.filter((r) => r.category === c).length);
+  const shown = rows.filter((r, i) => (cat === ALL || r.category === cat) && terms.every((t) => hay[i].includes(t)));
+  const countOf = (c: string) => (c === ALL ? rows.length : rows.filter((r) => r.category === c).length);
 
   return (
     <>
@@ -60,7 +59,7 @@ export function PromptBrowser({ rows }: { rows: PromptRow[] }) {
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="제목, 내용, 페르소나로 검색"
+            placeholder="제목이나 내용으로 검색"
             aria-label="프롬프트 검색"
             autoComplete="off"
           />
@@ -70,17 +69,21 @@ export function PromptBrowser({ rows }: { rows: PromptRow[] }) {
             </button>
           ) : null}
         </label>
-        <div className="chips" role="group" aria-label="카테고리">
-          {CATS.map((c) => (
-            <button type="button" key={c} aria-pressed={cat === c} onClick={() => setCat(c)}>
-              {CAT_LABEL[c]} <span className="mono" style={{ fontSize: 11, fontWeight: 500, opacity: 0.7 }}>{countOf(c)}</span>
-            </button>
-          ))}
-        </div>
+        <label className="prompt-cat">
+          <span className="mono">분류</span>
+          <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="분류 고르기">
+            <option value={ALL}>전체 ({countOf(ALL)})</option>
+            {categories.map((c) => (
+              <option key={c} value={c}>
+                {c} ({countOf(c)})
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
 
       <div className="post-meta mono" aria-live="polite">
-        {terms.length || cat !== "ALL" ? `${shown.length} / ${rows.length} RESULTS` : `${rows.length} ENTRIES`}
+        {terms.length || cat !== ALL ? `${shown.length} / ${rows.length} RESULTS` : `${rows.length} ENTRIES`}
       </div>
 
       {shown.length === 0 ? (
@@ -96,7 +99,6 @@ export function PromptBrowser({ rows }: { rows: PromptRow[] }) {
                   <b>{r.title}</b>
                   <span>{r.body.replace(/\s+/g, " ").slice(0, 120)}</span>
                 </span>
-                {r.persona ? <span className="pill post-persona">{r.persona}</span> : null}
                 <span className="post-go mono" aria-hidden="true">→</span>
               </Link>
             </li>
