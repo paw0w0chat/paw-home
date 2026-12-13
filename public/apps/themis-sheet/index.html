@@ -50,6 +50,7 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
 .team-btn select option{color:#111;background:#fff}
 .team-btn b{color:var(--gold-2);font-size:11px;margin-left:-4px;pointer-events:none}
 .team-btn:focus-within{outline:2px solid var(--gold-2);outline-offset:2px}
+.brand p .lead{color:var(--page-fg);font-weight:700}
 .hint-inline{color:var(--gold-2);font-weight:700}
 /* 카드 위 팀 알약 안내 */
 .hd .team-hint{position:absolute;right:0;top:calc(100% + 10px);white-space:nowrap;background:var(--gold-2);color:#111;font:700 12px var(--kr);letter-spacing:0;padding:7px 12px;border-radius:8px;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:3}
@@ -196,7 +197,6 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
 .ft{position:absolute;left:44px;top:840px;width:1512px;height:36px}
 .ft .gl{position:absolute;left:0;top:18px;width:56px;height:1px;background:var(--gold-2)}
 .ft .z{position:absolute;left:70px;top:11px;font:500 10px var(--mono);letter-spacing:.28em;color:var(--steel)}
-.ft .c{position:absolute;left:456px;top:9px;width:600px;text-align:center;font-size:12px;color:var(--muted)}
 .ft .cta{position:absolute;right:0;top:0;height:36px;display:flex;align-items:center;gap:14px;padding:0 22px;background:#1A2630;border:1px solid rgba(194,160,97,.8);font:600 11px var(--mono);letter-spacing:.3em;color:var(--gold-2)}
 
 /* export overlay */
@@ -212,7 +212,7 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
   <div class="bar">
     <div class="brand">
       <h1>THEMIS 드림 트친소표<span>AGENT REGISTRATION FORM</span></h1>
-      <p>칸을 눌러 바로 입력하고, 이미지 칸을 눌러 사진을 올리세요. 올린 사진은 드래그해서 위치를 맞출 수 있어요. <b class="hint-inline">팀 테마</b>를 고르면 색과 장식이 팀에 맞게 바뀌어요.</p>
+      <p><b class="lead">빈칸을 채워 트친소에 사용해 주세요.</b> 칸을 눌러 바로 입력하고, 이미지 칸을 눌러 사진을 올리세요. 올린 사진은 드래그해서 위치를 맞출 수 있어요. <b class="hint-inline">팀 테마</b>를 고르면 색과 장식이 팀에 맞게 바뀌어요.</p>
     </div>
     <div class="tools">
       <nav class="seg" aria-label="트친소표 종류"><a class="btn" href="/apps/themis-intro">일반</a><a class="btn" href="/apps/themis-sheet" aria-current="page">드림</a></nav>
@@ -309,7 +309,6 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
         <div class="ft">
           <div class="gl"></div>
           <div class="z">ZONE 00&nbsp;&nbsp;/&nbsp;&nbsp;FRIEND REQUEST</div>
-          <div class="c">빈칸을 채워 트친소에 사용해 주세요</div>
         </div>
         <svg class="graf m-rebel" id="graf" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
       </div>

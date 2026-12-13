@@ -50,6 +50,7 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
 .team-btn select option{color:#111;background:#fff}
 .team-btn b{color:var(--gold-2);font-size:11px;margin-left:-4px;pointer-events:none}
 .team-btn:focus-within{outline:2px solid var(--gold-2);outline-offset:2px}
+.brand p .lead{color:var(--page-fg);font-weight:700}
 .hint-inline{color:var(--gold-2);font-weight:700}
 /* 카드 위 팀 알약 안내 */
 .hd .team-hint{position:absolute;right:0;top:calc(100% + 10px);white-space:nowrap;background:var(--gold-2);color:#111;font:700 12px var(--kr);letter-spacing:0;padding:7px 12px;border-radius:8px;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:3}
@@ -182,9 +183,18 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
 
 /* panel 2 (일반) */
 .fav{display:flex;flex-direction:column;gap:12px}
-.fimgs{display:flex;justify-content:space-between}
+.fimgs{display:flex;justify-content:center;gap:22px}
 .fc{width:140px;display:flex;flex-direction:column;gap:8px}
 .s3{width:140px;height:140px}
+/* 칸 수에 따라 크기: 1개 220 · 2개 200 · 3개 140 */
+.fimgs[data-n="1"] .fc:nth-child(n+2),.fimgs[data-n="2"] .fc:nth-child(n+3){display:none}
+.fimgs[data-n="1"] .fc{width:220px}.fimgs[data-n="1"] .s3{width:220px;height:220px}
+.fimgs[data-n="2"] .fc{width:200px}.fimgs[data-n="2"] .s3{width:200px;height:200px}
+.cnt{display:inline-flex;align-items:center;gap:6px;font:600 11px var(--mono);letter-spacing:.08em;color:var(--slate)}
+.cnt button{appearance:none;width:22px;height:22px;border:1px solid rgba(74,83,97,.6);border-radius:50%;background:transparent;color:var(--ink);font:500 14px/1 var(--kr);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.cnt button:hover:not([disabled]){border-color:var(--ink);background:rgba(29,34,41,.06)}
+.cnt button[disabled]{opacity:.3;cursor:default}
+.cnt button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .s3 .ph em{font-size:10px;padding:2px 7px}
 .s3 .fno{position:absolute;left:0;bottom:0;padding:4px 9px;background:var(--navy-2);font:600 10px var(--mono);letter-spacing:.18em;color:var(--gold-2)}
 .fc .fld{height:30px;font:700 15px var(--kr);text-align:center}
@@ -206,7 +216,6 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
 .ft{position:absolute;left:44px;top:840px;width:1512px;height:36px}
 .ft .gl{position:absolute;left:0;top:18px;width:56px;height:1px;background:var(--gold-2)}
 .ft .z{position:absolute;left:70px;top:11px;font:500 10px var(--mono);letter-spacing:.28em;color:var(--steel)}
-.ft .c{position:absolute;left:456px;top:9px;width:600px;text-align:center;font-size:12px;color:var(--muted)}
 .ft .cta{position:absolute;right:0;top:0;height:36px;display:flex;align-items:center;gap:14px;padding:0 22px;background:#1A2630;border:1px solid rgba(194,160,97,.8);font:600 11px var(--mono);letter-spacing:.3em;color:var(--gold-2)}
 
 /* export overlay */
@@ -222,7 +231,7 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
   <div class="bar">
     <div class="brand">
       <h1>THEMIS 일반 트친소표<span>AGENT REGISTRATION FORM</span></h1>
-      <p>드림 없이 나를 소개하는 트친소표예요. 칸을 눌러 바로 입력하고, 이미지 칸을 눌러 사진을 올리세요. 올린 사진은 드래그해서 위치를 맞출 수 있어요. <b class="hint-inline">팀 테마</b>를 고르면 색과 장식이 팀에 맞게 바뀌어요.</p>
+      <p><b class="lead">빈칸을 채워 트친소에 사용해 주세요.</b> 드림 없이 나를 소개하는 트친소표예요. 칸을 눌러 바로 입력하고, 이미지 칸을 눌러 사진을 올리세요. 올린 사진은 드래그해서 위치를 맞출 수 있어요. <b class="hint-inline">팀 테마</b>를 고르면 색과 장식이 팀에 맞게 바뀌어요.</p>
     </div>
     <div class="tools">
       <nav class="seg" aria-label="트친소표 종류"><a class="btn" href="/apps/themis-intro" aria-current="page">일반</a><a class="btn" href="/apps/themis-sheet">드림</a></nav>
@@ -281,8 +290,8 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
             <div class="d-right"><span class="it">about me</span><span class="ex">나는 이런 사람</span></div>
           </div>
           <div class="fav">
-            <div class="head"><b>최애 캐릭터</b><small>FAVORITE</small><span class="ln"></span></div>
-            <div class="fimgs">
+            <div class="head"><b>최애 캐릭터</b><small>FAVORITE</small><span class="ln"></span><span class="cnt" data-html2canvas-ignore><button type="button" id="favMinus" aria-label="최애 캐릭터 칸 줄이기">−</button><span id="favN" aria-live="polite">1 / 3</span><button type="button" id="favPlus" aria-label="최애 캐릭터 칸 늘리기">+</button></span></div>
+            <div class="fimgs" id="fimgs" data-n="1">
               <div class="fc">
                 <div class="slot s3" id="img-f1" tabindex="0" role="button" aria-label="최애 캐릭터 1 이미지 올리기">
                   <div class="ph"><svg width="22" height="22" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="11" stroke="#8A929C" stroke-width="2"/><path d="M24 0V15M24 33V48M0 24H15M33 24H48" stroke="#8A929C" stroke-width="2"/></svg><span>FAV 01</span><em data-html2canvas-ignore>눌러서 올리기</em></div>
@@ -311,8 +320,6 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
           </div>
           <div class="aff">
             <div class="head"><b>활동</b><small>ACTIVITY</small><span class="ln"></span></div>
-            <div class="row top"><span class="lb">주 활동</span><div class="opts" data-group="act"><input class="fld etc" id="f-act-etc" maxlength="12" autocomplete="off" aria-label="주 활동 기타 입력"></div></div>
-            <div class="row"><span class="lb">플랫폼</span><div class="opts" data-group="plat"><input class="fld etc" id="f-plat-etc" maxlength="12" autocomplete="off" aria-label="플랫폼 기타 입력"></div></div>
             <div class="row"><span class="lb">시간대</span><div class="opts" data-group="time"></div></div>
             <div class="row"><span class="lb">한 줄</span><input class="fld other" id="f-oneline" maxlength="34" placeholder="나를 한 줄로 소개하면" autocomplete="off"></div>
           </div>
@@ -333,7 +340,6 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
         <div class="ft">
           <div class="gl"></div>
           <div class="z">ZONE 00&nbsp;&nbsp;/&nbsp;&nbsp;FRIEND REQUEST</div>
-          <div class="c">빈칸을 채워 트친소에 사용해 주세요</div>
         </div>
         <svg class="graf m-rebel" id="graf" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
       </div>
@@ -436,7 +442,7 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
   function chk(label,key,sm){const e=document.createElement('span');e.className='chk'+(sm?' sm':'');e.setAttribute('role','checkbox');e.setAttribute('aria-checked','false');e.tabIndex=0;e.dataset.k=key;e.innerHTML='<span class="box"><i></i></span>';e.append(label);return e;}
   function pill(label,key){const e=document.createElement('span');e.className='pill';e.setAttribute('role','checkbox');e.setAttribute('aria-checked','false');e.tabIndex=0;e.dataset.k=key;e.textContent=label;return e;}
   const groups={branch:['US','KOREA'],line:['올림포스','티탄','타르타로스','프로토게노이','크세노스','외신'],pos:['SENTINEL','GUIDE','기타'],
-    act:['봇 플레이','봇 제작','프롬프트','그림','글','구경','기타'],plat:['크랙','제타','케이브덕','기타'],time:['평일','주말','낮','밤','새벽','랜덤']};
+    time:['평일','주말','낮','밤','새벽','랜덤']};
   // '기타' 입력칸이 있는 줄은 그 앞에 끼워 넣는다
   for(const [g,list] of Object.entries(groups)){const box=document.querySelector(`[data-group="${g}"]`);const etc=box.querySelector('input');list.forEach((l,i)=>box.insertBefore(chk(l,g+'-'+i),etc));}
   const typeBox=document.querySelector('[data-group="type"]');['마음','RT','멘션','일상','앓이','짤뽑','맞팔'].forEach((l,i)=>typeBox.appendChild(pill(l,'type-'+i)));
@@ -480,10 +486,17 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
     slot.addEventListener('drop',e=>{e.preventDefault();slot.classList.remove('over');setFile(slot,e.dataTransfer.files[0]);});
   });
 
+  /* ---------- 최애 캐릭터 칸 수 (1~3) ---------- */
+  let favN=1;
+  function setFav(n,quiet){favN=Math.max(1,Math.min(3,n|0||1));$('#fimgs').dataset.n=favN;$('#favN').textContent=`${favN} / 3`;
+    $('#favMinus').disabled=favN<=1;$('#favPlus').disabled=favN>=3;if(!quiet)save();}
+  $('#favMinus').onclick=()=>setFav(favN-1);$('#favPlus').onclick=()=>setFav(favN+1);
+  setFav(1,true);
+
   /* ---------- draft storage (this browser only) ---------- */
   let timer=null;
   function save(){clearTimeout(timer);timer=setTimeout(()=>{
-    const s={f:{},c:[],i:imgs};
+    const s={f:{},c:[],i:imgs,n:favN};
     document.querySelectorAll('.card .fld').forEach(i=>{if(i.value)s.f[i.id]=i.value;});
     document.querySelectorAll('.card [role=checkbox][aria-checked=true]').forEach(c=>s.c.push(c.dataset.k));
     try{localStorage.setItem(KEY,JSON.stringify(s));}catch(_){try{localStorage.setItem(KEY,JSON.stringify({...s,i:{}}));}catch(__){}}
@@ -491,6 +504,7 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
   function load(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(_){}if(!s)return;
     for(const [id,v] of Object.entries(s.f||{})){const el=document.getElementById(id);if(el)el.value=v;}
     (s.c||[]).forEach(k=>{const el=document.querySelector(`.card [data-k="${k}"]`);if(el)el.setAttribute('aria-checked','true');});
+    if(s.n)setFav(s.n,true);
     Object.assign(imgs,s.i||{});document.querySelectorAll('.slot').forEach(paint);}
   load();
 
@@ -533,7 +547,7 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
   const rw=$('#resetWrap');
   function resetUI(){rw.innerHTML='<button class="btn danger" id="reset">전부 지우기</button>';$('#reset').onclick=ask;}
   function ask(){rw.innerHTML='<span class="confirm">입력한 내용과 이미지를 모두 지울까요? <button class="btn danger" id="rYes">지우기</button><button class="btn" id="rNo">취소</button></span>';
-    $('#rNo').onclick=resetUI;$('#rYes').onclick=()=>{document.querySelectorAll('.card .fld').forEach(i=>i.value='');document.querySelectorAll('.card [role=checkbox]').forEach(c=>c.setAttribute('aria-checked','false'));for(const k in imgs)delete imgs[k];document.querySelectorAll('.slot').forEach(paint);try{localStorage.removeItem(KEY);}catch(_){}resetUI();toast('모두 지웠어요.');};}
+    $('#rNo').onclick=resetUI;$('#rYes').onclick=()=>{document.querySelectorAll('.card .fld').forEach(i=>i.value='');document.querySelectorAll('.card [role=checkbox]').forEach(c=>c.setAttribute('aria-checked','false'));for(const k in imgs)delete imgs[k];document.querySelectorAll('.slot').forEach(paint);setFav(1,true);try{localStorage.removeItem(KEY);}catch(_){}resetUI();toast('모두 지웠어요.');};}
   $('#reset').onclick=ask;
 
   /* ---------- scaling ---------- */
