@@ -413,7 +413,7 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
   const groups={branch:['US','KOREA'],line:['올림포스','티탄','타르타로스','프로토게노이','크세노스','외신'],pos:['SENTINEL','GUIDE','기타'],ctype:['BL','HL','GL','NL','기타']};
   for(const [g,list] of Object.entries(groups)){const box=document.querySelector(`[data-group="${g}"]`);const first=box.firstChild;list.forEach((l,i)=>box.insertBefore(chk(l,g+'-'+i),g==='pos'?first:null));}
   const openBox=document.querySelector('[data-group="open"]');['전체 오픈','일부 오픈','비공개','캐릭터마다'].forEach((l,i)=>openBox.append(pill(l,'open-'+i)));
-  const typeBox=document.querySelector('[data-group="type"]');['마음','RT','멘션','일상','앓이','짤뽑','맞팔'].forEach((l,i)=>typeBox.appendChild(pill(l,'type-'+i)));
+  const typeBox=document.querySelector('[data-group="type"]');['마음','RT','멘션','일상','앓이','짤뽑'].forEach((l,i)=>typeBox.appendChild(pill(l,'type-'+i)));
   const others=$('#others');
   for(let i=1;i<=3;i++){const r=document.createElement('div');r.className='orow';r.innerHTML=`<span class="n">0${i}</span><span class="tg"></span><span class="pair"><input class="fld" id="f-o${i}a" maxlength="12" autocomplete="off" aria-label="그 외 드림 ${i} 첫 번째"><span class="x">×</span><input class="fld" id="f-o${i}b" maxlength="12" autocomplete="off" aria-label="그 외 드림 ${i} 두 번째"></span>`;const tg=r.querySelector('.tg');['BL','HL','GL'].forEach((l,j)=>tg.append(chk(l,`o${i}-${j}`,true)));others.append(r);}
   const warn='<svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 1L13 12H1Z" stroke="#C2A061" stroke-width="1.3"/><path d="M7 5V8.5M7 9.8V10.8" stroke="#C2A061" stroke-width="1.3"/></svg>';

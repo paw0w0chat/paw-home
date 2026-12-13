@@ -445,7 +445,7 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
     time:['평일','주말','낮','밤','새벽','랜덤']};
   // '기타' 입력칸이 있는 줄은 그 앞에 끼워 넣는다
   for(const [g,list] of Object.entries(groups)){const box=document.querySelector(`[data-group="${g}"]`);const etc=box.querySelector('input');list.forEach((l,i)=>box.insertBefore(chk(l,g+'-'+i),etc));}
-  const typeBox=document.querySelector('[data-group="type"]');['마음','RT','멘션','일상','앓이','짤뽑','맞팔'].forEach((l,i)=>typeBox.appendChild(pill(l,'type-'+i)));
+  const typeBox=document.querySelector('[data-group="type"]');['마음','RT','멘션','일상','앓이','짤뽑'].forEach((l,i)=>typeBox.appendChild(pill(l,'type-'+i)));
   const warn='<svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 1L13 12H1Z" stroke="#C2A061" stroke-width="1.3"/><path d="M7 5V8.5M7 9.8V10.8" stroke="#C2A061" stroke-width="1.3"/></svg>';
   [['like','01','LIKE','좋아하는 것','좋아하는 캐릭터, 소재, 교류 방식 등'],['ng','02','NG','피해 주세요','지뢰, 불편한 소재 등'],['about','03','ABOUT','자유 소개','하고 싶은 말']].forEach(([id,n,en,kr,ph])=>{
     const b=$('#blk-'+id);
