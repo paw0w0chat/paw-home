@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>THEMIS 트친소표 — PAWCAT</title>
+<title>THEMIS 드림 트친소표 — PAWCAT</title>
 <style>[hidden]{display:none!important}html,body{margin:0}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Inter:wght@900&family=Jost:wght@300;500&family=Pinyon+Script&family=Permanent+Marker&display=swap">
 <style>
@@ -35,7 +35,8 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
 .seg{display:inline-flex;border:1px solid var(--page-line);border-radius:999px;overflow:hidden}
 .btn{appearance:none;border:1px solid var(--page-line);background:var(--page-2);color:var(--page-fg);font:500 12.5px var(--kr);padding:9px 14px;border-radius:999px;cursor:pointer;line-height:1}
 .seg .btn{border:0;border-radius:0;background:transparent;color:var(--page-muted);padding:9px 12px}
-.seg .btn[aria-pressed="true"]{background:var(--page-line);color:var(--page-fg)}
+.seg a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.seg .btn[aria-pressed="true"],.seg .btn[aria-current="page"]{background:var(--page-line);color:var(--page-fg)}
 .btn:hover{border-color:#3A4B5A}
 .btn:focus-visible,.chk:focus-visible,.pill:focus-visible,.slot:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
 .btn.primary{background:var(--gold-2);border-color:var(--gold-2);color:#16120A;font-weight:700;padding:10px 18px;letter-spacing:.02em}
@@ -168,7 +169,7 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
 .cname small{font:500 9px var(--mono);letter-spacing:.28em;color:var(--muted)}
 .ctypes{display:flex;justify-content:center;gap:16px;padding-top:2px}
 .ctypes .chk{font-size:12px}
-.other{display:flex;flex-direction:column}
+.other:not(.fld){display:flex;flex-direction:column}
 .orow{display:flex;align-items:flex-end;gap:12px;padding-top:8px}
 .orow .n{font:600 11px var(--mono);color:var(--gold);padding-bottom:7px}
 .orow .tg{display:flex;gap:9px;padding-bottom:8px}
@@ -210,10 +211,11 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
 <div class="wrap">
   <div class="bar">
     <div class="brand">
-      <h1>THEMIS 트친소표<span>AGENT REGISTRATION FORM</span></h1>
+      <h1>THEMIS 드림 트친소표<span>AGENT REGISTRATION FORM</span></h1>
       <p>칸을 눌러 바로 입력하고, 이미지 칸을 눌러 사진을 올리세요. 올린 사진은 드래그해서 위치를 맞출 수 있어요. <b class="hint-inline">팀 테마</b>를 고르면 색과 장식이 팀에 맞게 바뀌어요.</p>
     </div>
     <div class="tools">
+      <nav class="seg" aria-label="트친소표 종류"><a class="btn" href="/apps/themis-intro">일반</a><a class="btn" href="/apps/themis-sheet" aria-current="page">드림</a></nav>
       <label class="btn team-btn" for="team2"><i aria-hidden="true"></i>팀 테마<select id="team2" aria-label="팀 테마 고르기"></select><b aria-hidden="true">▾</b></label>
       <div class="seg" role="group" aria-label="보기 크기">
         <button class="btn" id="zFit" aria-pressed="true">화면 맞춤</button>
@@ -346,6 +348,8 @@ body{background:var(--page);color:var(--page-fg);font-family:var(--kr)}
     {id:'vestal',     label:'VESTAL',          accent:'#D9A7B8',accent2:'#BD8A9C',dot:'#E68AB0',bg:'#141119',bg2:'#1C1823',stripe1:'#7D7186',stripe2:'#CBC0D2',shade:'#2B2633'},
     {id:'zero',       label:'ZERO',            accent:'#E05A55',accent2:'#C2433F',dot:'#E05A55',bg:'#120D0E',bg2:'#1B1415',stripe1:'#7E5D5E',stripe2:'#C9A5A6',shade:'#2D1E1F'},
     {id:'specter',    label:'SPECTER',         accent:'#A3A8AE',accent2:'#868C93',dot:'#A3A8AE',bg:'#0E1013',bg2:'#16191D',stripe1:'#5E646C',stripe2:'#A9AFB6',shade:'#23272D'},
+    // WHISTLE: 교육 전담 팀 — 다른 팀과 겹치지 않는 민트·틸 계열
+    {id:'whistle',    label:'WHISTLE',         accent:'#5ED6B4',accent2:'#1F8C74',dot:'#4BE3A6',bg:'#0A1615',bg2:'#10201E',stripe1:'#4E7D74',stripe2:'#A3CFC4',shade:'#18302C'},
     {id:'apsu', motif:'rebel',       label:'APSU',            accent:'#E0AE52',accent2:'#C4933B',dot:'#E0AE52',bg:'#0F0E0C',bg2:'#191713',stripe1:'#7A6A4E',stripe2:'#C2AE86',shade:'#29251B'},
     {id:'forsaken', motif:'rebel',   label:'THE FORSAKEN',    accent:'#E98763',accent2:'#CC6C49',dot:'#E98763',bg:'#110E0E',bg2:'#1A1515',stripe1:'#80625A',stripe2:'#C9A99E',shade:'#2C211F'},
     {id:'trespassers', motif:'rebel',label:'THE TRESPASSERS', accent:'#E0524E',accent2:'#C23C38',dot:'#E0524E',bg:'#0D0D10',bg2:'#151519',stripe1:'#6B5A5E',stripe2:'#BFA6AB',shade:'#251C1F'},
